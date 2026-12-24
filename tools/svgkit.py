@@ -7,6 +7,8 @@ Language: an SVG shown through <img> still honours <switch systemLanguage>, so
 one file carries all three languages and the visitor's browser picks one. The
 browser takes the FIRST child that matches ANY of its languages, which is why
 English goes last and has no attribute (most uk/ru visitors list English too).
+Russian goes before Ukrainian: a Russian browser that also lists Ukrainian must
+stay Russian. The price: a Ukrainian browser that also lists Russian gets Russian.
 """
 from functools import lru_cache
 from pathlib import Path
@@ -17,7 +19,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "tools" / "fonts"
-LANGS = ("uk", "ru", "en")  # order matters, see above
+LANGS = ("ru", "uk", "en")  # order matters, see above
 
 INK = "#16130d"
 YELLOW = "#ffd93d"
